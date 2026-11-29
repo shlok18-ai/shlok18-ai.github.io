@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of a B.Tech Computer Science student and aspiring software developer.">
+  <title>Shlok | Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Go to home">shlok<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="#contact">Let's connect <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & COLLABORATION</p>
+        <h1>Hi, I'm <span>Shlok.</span><br>Building things for the web.</h1>
+        <p class="hero-intro">I'm a B.Tech Computer Science student exploring software development, web technologies and problem-solving. I enjoy turning ideas into useful projects.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-quiet" href="#contact">Get in touch</a>
+        </div>
+        <div class="social-row" aria-label="Social links">
+          <a href="https://www.instagram.com/shlok4252?hvrq=MXV2NGpzMGswbWsxMQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>
+          <a href="https://www.linkedin.com/in/shlok-sharma-263271430?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn ↗</a>
+          <a href="https://github.com/shlok18-ai" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-frame">
+          <img src="assets/profile.png" alt="Profile photo of Shlok" id="profilePhoto"
+               onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';">
+          <div class="photo-fallback" id="photoFallback">S<span>.</span></div>
+        </div>
+        <div class="photo-note"><span>✳</span> Curious mind. Consistent learner.</div>
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+      </div>
+      <a class="scroll-cue" href="#about">SCROLL TO EXPLORE ↓</a>
+    </section>
+
+    <section class="section-wrap section-block" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE INTRODUCTION</p>
+        <h2>About <span>me</span></h2>
+      </div>
+      <div class="about-layout">
+        <p class="about-lead">I’m currently pursuing a <strong>B.Tech in Computer Science & Engineering</strong>. I’m building my foundation in programming and frontend development by learning, experimenting and creating projects.</p>
+        <div class="about-details">
+          <div><span>Education</span><strong>B.Tech — CSE (Core)</strong></div>
+          <div><span>Currently learning</span><strong>Programming · Web Development</strong></div>
+          <div><span>Career interest</span><strong>Software Development</strong></div>
+          <div><span>Based in</span><strong>India</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="skills">
+      <div class="section-heading">
+        <p class="eyebrow">WHAT I'M LEARNING</p>
+        <h2>Skills & <span>tools</span></h2>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card"><span class="skill-symbol">01</span><h3>HTML</h3><p>Semantic structure, forms, links and accessible page content.</p></article>
+        <article class="skill-card"><span class="skill-symbol">02</span><h3>CSS</h3><p>Layouts, Flexbox, Grid, responsive styling and visual design.</p></article>
+        <article class="skill-card"><span class="skill-symbol">03</span><h3>JavaScript</h3><p>Fundamentals, functions, events and DOM manipulation.</p></article>
+        <article class="skill-card"><span class="skill-symbol">04</span><h3>C / Python</h3><p>Programming fundamentals and problem-solving practice.</p></article>
+        <article class="skill-card"><span class="skill-symbol">05</span><h3>Git & GitHub</h3><p>Version control basics and sharing project code.</p></article>
+        <article class="skill-card"><span class="skill-symbol">06</span><h3>Responsive design</h3><p>Making websites usable on mobile, tablet and desktop screens.</p></article>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="projects">
+      <div class="section-heading project-heading">
+        <div><p class="eyebrow">SELECTED WORK</p><h2>Things I've <span>built</span></h2></div>
+        <p class="heading-note">A few small projects where I practise concepts and learn by building.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-art art-bakery"><span>BAKERY</span><b>Freshly<br>baked.</b><i>✳</i></div>
+          <div class="project-info"><p class="project-type">WEBSITE · HTML / CSS / JS</p><h3>Bakery Website</h3><p>A bakery landing page with a product menu, order total and enquiry form.</p><a href="projects/bakery/index.html" class="text-link">View project <span>↗</span></a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art art-id"><span>IDENTITY</span><b>Your details.<br>Your ID.</b><i>▣</i></div>
+          <div class="project-info"><p class="project-type">WEB TOOL · HTML / CSS / JS</p><h3>ID Card Generator</h3><p>Enter details, upload a photo and generate a downloadable sample ID card.</p><a href="projects/id-generator/index.html" class="text-link">View project <span>↗</span></a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art art-calculator"><span>QUICK MATHS</span><b>Calculate<br>with ease.</b><i>＋</i></div>
+          <div class="project-info"><p class="project-type">WEB TOOL · JAVASCRIPT</p><h3>Calculator</h3><p>A simple calculator with keyboard support and basic arithmetic operations.</p><a href="projects/calculator/index.html" class="text-link">View project <span>↗</span></a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art art-todo"><span>STAY ON TRACK</span><b>One task<br>at a time.</b><i>✓</i></div>
+          <div class="project-info"><p class="project-type">WEB APP · JAVASCRIPT</p><h3>To-Do List</h3><p>Add, complete, filter and remove tasks, with browser storage.</p><a href="projects/todo-list/index.html" class="text-link">View project <span>↗</span></a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art art-game"><span>PLAYER 1 VS 2</span><b>Make your<br>move.</b><i>× ○</i></div>
+          <div class="project-info"><p class="project-type">GAME · JAVASCRIPT</p><h3>Tic-Tac-Toe</h3><p>A two-player game with turn switching, win detection and score tracking.</p><a href="projects/tic-tac-toe/index.html" class="text-link">View project <span>↗</span></a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-inner">
+        <div><p class="eyebrow">HAVE A PROJECT OR IDEA?</p><h2>Let's make<br><span>something useful.</span></h2><p class="contact-copy">I'm always interested in learning, sharing ideas and connecting with other people in tech.</p></div>
+        <div class="contact-links">
+          <a href="mailto:sharmashlok624@gmail.com">sharmashlok624@gmail.com <span>↗</span></a>
+          <a href="https://www.instagram.com/shlok4252?hvrq=MXV2NGpzMGswbWsxMQ==" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a>
+          <a href="https://www.linkedin.com/in/shlok-sharma-263271430?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/shlok18-ai" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap"><a class="brand" href="#home">shlok<span>.</span></a><p>Designed & built with HTML, CSS and JavaScript.</p><p>© <span id="year"></span> Shlok</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

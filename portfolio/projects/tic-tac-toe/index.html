@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="../../index.html#projects" class="back">&larr; Back to portfolio</a>
+  <h1>Tic-Tac-Toe</h1>
+
+  <div class="scores">
+    <span>X: <b id="scoreX">0</b></span>
+    <span>Draw: <b id="scoreD">0</b></span>
+    <span>O: <b id="scoreO">0</b></span>
+  </div>
+
+  <p id="status" aria-live="polite">Player X's turn</p>
+
+  <div id="board">
+    <button class="cell" aria-label="Cell 1"></button>
+    <button class="cell" aria-label="Cell 2"></button>
+    <button class="cell" aria-label="Cell 3"></button>
+    <button class="cell" aria-label="Cell 4"></button>
+    <button class="cell" aria-label="Cell 5"></button>
+    <button class="cell" aria-label="Cell 6"></button>
+    <button class="cell" aria-label="Cell 7"></button>
+    <button class="cell" aria-label="Cell 8"></button>
+    <button class="cell" aria-label="Cell 9"></button>
+  </div>
+
+  <div class="controls">
+    <button id="newRound">New round</button>
+    <button id="resetAll">Reset scores</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="../../index.html#projects" class="back">&larr; Back to portfolio</a>
+
+  <div class="app">
+    <h1>My To-Do List</h1>
+
+    <form id="form">
+      <input type="text" id="taskInput" placeholder="Enter a new task" aria-label="New task" maxlength="80" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="filters">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="pending">Pending</button>
+      <button data-filter="done">Done</button>
+    </div>
+
+    <ul id="list"></ul>
+    <p id="count"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

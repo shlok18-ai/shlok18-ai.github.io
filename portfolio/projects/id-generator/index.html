@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID Card Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="../../index.html#projects" class="back">&larr; Back to portfolio</a>
+  <h1>ID Card Generator</h1>
+  <p>Creates a sample card for practice. It is not a valid identity document.</p>
+
+  <div class="wrapper">
+    <form id="form">
+      <label>Full name <input type="text" id="name" maxlength="24" required></label>
+      <label>Course <input type="text" id="course" maxlength="24" placeholder="B.Tech CSE" required></label>
+      <label>Section <input type="text" id="section" maxlength="10" required></label>
+      <label>Photo (optional) <input type="file" id="photo" accept="image/*"></label>
+      <button type="submit">Generate card</button>
+      <button type="button" id="download" disabled>Download PNG</button>
+    </form>
+
+    <canvas id="card" width="350" height="500" aria-label="ID card preview"></canvas>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

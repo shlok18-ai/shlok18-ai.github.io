@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hazel Nuts — a little bakery for slow mornings, warm bread and sweet moments.">
+  <title>Hazel Nuts | Artisan Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">BAKED FRESH DAILY · MADE WITH A LITTLE EXTRA LOVE</div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Hazel Nuts home">
+      <span class="brand-mark">H<span>✳</span></span>
+      <span>hazel nuts<small>BAKEHOUSE & PATISSERIE</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#story">Our story</a>
+      <a href="#menu">The menu</a>
+      <a href="#visit">Bakery film</a>
+      <a href="#enquiry">Contact</a>
+      <a class="nav-order" href="#menu">Explore menu <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A NEIGHBOURHOOD BAKEHOUSE</p>
+        <h1>Good things<br>take <em>time.</em></h1>
+        <p class="hero-description">Golden crusts, soft centres and little moments worth slowing down for. Find your new favourite in our oven-fresh collection.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#menu">Explore the menu <span>↗</span></a>
+          <a class="text-link" href="#story">A little about us <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-star">✳</span><span>Small batches.<br>Big-hearted baking.</span></div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=88" alt="Fresh artisan bread arranged on a bakery counter">
+        <div class="photo-stamp">FRESH<br><b>FROM</b><br>THE OVEN</div>
+        <span class="photo-caption">THE ART OF EVERYDAY BAKING</span>
+      </div>
+    </section>
+
+    <section class="intro-strip" id="story">
+      <div class="strip-label">A NOTE FROM OUR OVEN</div>
+      <p>At <strong>Hazel Nuts</strong>, we believe the best recipes are made with patience, honest ingredients and a generous sprinkle of joy.</p>
+      <span class="strip-flourish">✳</span>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> SOMETHING FOR EVERY CRAVING</p>
+          <h2>Fresh from<br><em>our kitchen.</em></h2>
+        </div>
+        <p class="section-side-note">A few of our bakery favourites, made for sharing — or keeping all to yourself.</p>
+      </div>
+      <div class="menu-grid" id="products" aria-live="polite"></div>
+    </section>
+
+    <section class="film-section" id="visit">
+      <div class="film-copy">
+        <p class="eyebrow eyebrow-light"><span></span> TAKE A PEEK INSIDE</p>
+        <h2>There’s a story<br>behind every <em>crumb.</em></h2>
+        <p>Step inside an artisan bakehouse and see the care, craft and early-morning magic that goes into fresh bread and pastries.</p>
+        <a class="button button-cream" href="https://www.youtube.com/watch?v=Un3xcTipMRw" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+        <small>Video: “She’s a Sourdough Master” · Full Time Eater</small>
+      </div>
+      <a class="film-preview" href="https://www.youtube.com/watch?v=Un3xcTipMRw" target="_blank" rel="noopener noreferrer" aria-label="Watch artisan bakery film on YouTube">
+        <img src="https://img.youtube.com/vi/Un3xcTipMRw/hqdefault.jpg" alt="Preview of an artisan bakery behind-the-scenes film">
+        <span class="play-button">▶</span>
+        <span class="preview-label">A DAY IN AN ARTISAN BAKERY</span>
+      </a>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="order-heading">
+        <div>
+          <p class="eyebrow"><span></span> YOUR LITTLE BAKERY BOX</p>
+          <h2>Your <em>order.</em></h2>
+        </div>
+        <button class="button button-outline" id="clearCart" type="button">Clear order</button>
+      </div>
+      <div class="order-card">
+        <ul id="cart"><li class="empty-cart">Your basket is waiting for something lovely.</li></ul>
+        <div class="order-total"><span>Estimated total</span><strong>₹<span id="total">0</span></strong></div>
+        <p class="demo-note">This is a student demo — orders are not submitted to a real bakery.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="enquiry">
+      <div class="contact-copy">
+        <p class="eyebrow"><span></span> SAY HELLO</p>
+        <h2>Have a sweet<br><em>little question?</em></h2>
+        <p>Tell us what’s on your mind. We’d love to hear from you.</p>
+        <div class="contact-doodle">✳</div>
+      </div>
+      <form id="form" class="contact-form">
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Alex" required>
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+        <label for="message">Your message</label>
+        <textarea id="message" rows="4" placeholder="I’d love to know more about..." required></textarea>
+        <button class="button button-dark" type="submit">Send an enquiry <span>↗</span></button>
+        <p id="reply" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark">H<span>✳</span></span>
+      <span>hazel nuts<small>BAKEHOUSE & PATISSERIE</small></span>
+    </a>
+    <p>Made with warmth, flour & a little imagination.</p>
+    <a href="../../index.html#projects">Back to portfolio ↗</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

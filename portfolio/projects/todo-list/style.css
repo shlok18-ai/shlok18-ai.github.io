@@ -1,0 +1,27 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; min-height: 100vh; background: #fdf2f8; color: #1f2937; padding: 20px; }
+.back { color: #be185d; }
+.app { max-width: 450px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(190,24,93,0.12); }
+h1 { margin-bottom: 16px; color: #be185d; }
+form { display: flex; gap: 8px; }
+input[type="text"] { flex: 1; min-width: 0; padding: 10px; border: 1px solid #f9a8d4; border-radius: 8px; font-size: 1rem; }
+button { padding: 9px 16px; border: none; border-radius: 8px; background: #be185d; color: #fff; cursor: pointer; }
+.filters { display: flex; gap: 8px; margin: 16px 0; }
+.filters button { background: #fce7f3; color: #9d174d; }
+.filters button.active { background: #be185d; color: #fff; }
+ul { list-style: none; }
+li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #fce7f3; }
+li span { flex: 1; overflow-wrap: anywhere; }
+li.done span { text-decoration: line-through; color: #9ca3af; }
+li button { padding: 5px 10px; }
+#count { margin-top: 14px; color: #6b7280; }
+
+/* Animations */
+.app { animation: drop 0.6s ease; }
+li.new { animation: slide 0.4s ease; }
+button { transition: transform 0.15s, background 0.3s; }
+button:active { transform: scale(0.92); }
+@keyframes drop { from { opacity: 0; transform: translateY(-30px); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-40px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
