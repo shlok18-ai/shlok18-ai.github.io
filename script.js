@@ -1,65 +1,81 @@
-const menuToggle = document.getElementById("menuToggle");
-const nav = document.getElementById("nav");
+const list = document.getElementById("list");
+const input = document.getElementById("taskInput");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-});
+let tasks = [];
+let filter = "all";
 
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Fade sections and cards in as they scroll into view
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
-      entry.target.style.setProperty("--delay", `${index * 0.1}s`);
-      entry.target.classList.add("in-view");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll(".section-heading, .about-lead, .about-details > div, .skill-card, .project-card, .contact-inner > div")
-    .forEach(element => {
-      element.classList.add("reveal");
-      // Remove the helper classes afterwards so hover effects stay smooth
-      element.addEventListener("animationend", event => {
-        if (event.target === element) element.classList.remove("reveal", "in-view");
-      });
-      observer.observe(element);
-    });
+// Read saved tasks from the browser
+try {
+  tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+} catch (error) {
+  tasks = [];
 }
 
-// Progress bar, header shadow and active menu link
-const header = document.querySelector(".site-header");
-const progress = document.querySelector(".scroll-progress");
-const sections = document.querySelectorAll("main section[id]");
-
-function onScroll() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
-  header.classList.toggle("scrolled", window.scrollY > 10);
-
-  let current = "home";
-  sections.forEach(section => {
-    if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) current = section.id;
-  });
-  if (max > 0 && window.scrollY >= max - 2) current = "contact";
-  nav.querySelectorAll("a").forEach(link => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
-  });
+function save() {
+  try {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  } catch (error) {
+    console.log("Tasks could not be saved.");
+  }
 }
 
-window.addEventListener("scroll", onScroll, { passive: true });
-window.addEventListener("resize", onScroll);
-onScroll();
+function showTasks() {
+  list.innerHTML = "";
+
+  tasks.forEach(function (task, index) {
+    if (filter === "pending" && task.done) return;
+    if (filter === "done" && !task.done) return;
+
+    const li = document.createElement("li");
+    if (task.done) li.className = "done";
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = task.done;
+    check.setAttribute("aria-label", "Mark complete");
+    check.addEventListener("change", function () {
+      task.done = check.checked;
+      save();
+      showTasks();
+    });
+
+    const text = document.createElement("span");
+    text.textContent = task.text;   // textContent is safe for user input
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.addEventListener("click", function () {
+      tasks.splice(index, 1);
+      save();
+      showTasks();
+    });
+
+    li.append(check, text, remove);
+    list.appendChild(li);
+  });
+
+  const left = tasks.filter(function (task) { return !task.done; }).length;
+  document.getElementById("count").textContent = "Pending tasks: " + left;
+}
+
+document.getElementById("form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (text === "") return;
+  tasks.push({ text: text, done: false });
+  input.value = "";
+  save();
+  showTasks();
+  if (filter !== "done") list.lastElementChild.classList.add("new");
+});
+
+document.querySelectorAll(".filters button").forEach(function (button) {
+  button.addEventListener("click", function () {
+    filter = button.dataset.filter;
+    document.querySelector(".filters .active").classList.remove("active");
+    button.classList.add("active");
+    showTasks();
+  });
+});
+
+showTasks();
